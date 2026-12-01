@@ -39,9 +39,9 @@ describe("isProductWebPurchaseEnabled", () => {
     expect(isProductWebPurchaseEnabled("test", "moya500")).toBe(true);
     expect(isProductWebPurchaseEnabled("test", "guyrope")).toBe(true);
     expect(isProductWebPurchaseEnabled("test", "moya500_roofsheet")).toBe(true);
+    expect(isProductWebPurchaseEnabled("test", "nokuta")).toBe(true);
     expect(isProductWebPurchaseEnabled("test", "moya420")).toBe(false);
     expect(isProductWebPurchaseEnabled("test", "moya420_roofsheet")).toBe(false);
-    expect(isProductWebPurchaseEnabled("test", "nokuta")).toBe(false);
   });
 
   it("販売開始時期が未登録の商品は系統の判定に従う", () => {

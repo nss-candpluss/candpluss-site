@@ -38,18 +38,21 @@ describe("evaluateCartMerchandisePolicy", () => {
   });
 
   // 画面は COMING SOON でも、API を直接叩けばカートに入ってしまう
-  it("発売時期が先の商品は 409、10/2 販売開始の商品は通す", () => {
+  it("発売時期が先の商品は 409、販売開始済みの商品は通す", () => {
     const base = { availableForSale: true, memberOnly: false, status: "available" };
 
-    for (const handle of ["moya420", "moya420_roofsheet", "nokuta"]) {
+    for (const handle of ["moya420", "moya420_roofsheet"]) {
       expect(
         evaluateCartMerchandisePolicy({ ...base, handle }, true),
         handle
       ).toMatchObject({ ok: false, status: 409 });
     }
-    expect(
-      evaluateCartMerchandisePolicy({ ...base, handle: "moya500" }, false)
-    ).toEqual({ ok: true });
+    for (const handle of ["moya500", "nokuta"]) {
+      expect(
+        evaluateCartMerchandisePolicy({ ...base, handle }, false),
+        handle
+      ).toEqual({ ok: true });
+    }
   });
 
   it("会員限定は未ログインなら 403、ログインなら通す", () => {

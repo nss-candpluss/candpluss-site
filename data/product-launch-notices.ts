@@ -42,6 +42,7 @@ export const productLaunchNoticeByHandle: Record<string, string> = {
 const LAUNCHED_NOTICES: ReadonlySet<string> = new Set([
   LAUNCH_2026_10_02,
   LAUNCH_2026_11_25,
+  LAUNCH_2026_12_01,
 ]);
 
 /**
