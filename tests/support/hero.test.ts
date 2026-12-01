@@ -30,7 +30,7 @@ describe("support hero copy", () => {
     expect(supportContent.hero.label).toBe("BUILT TO LAST.");
     expect(supportContent.hero.body).toContain("長く使い続けるために。");
     expect(supportContent.hero.body).toContain(
-      "C AND+Sは、フィールドで長く使い続けられる製品であることを、ものづくりの大切な基準のひとつと考えています。"
+      "C AND+S（シーアンドプラスエス）は、フィールドで長く使い続けられる製品であることを、ものづくりの大切な基準のひとつと考えています。"
     );
     expect(supportContent.hero.body).toContain(
       "しかし、アウトドアギアは自然の中で実際に使われる道具です。"

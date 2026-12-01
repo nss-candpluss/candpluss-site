@@ -6,7 +6,7 @@ export const laboContent = {
     titleLogo: "/assets/logos/logo-candpluss-labo.svg",
     label: "SEE. TOUCH. EXPERIENCE.",
     body:
-      "C AND+S LABOは、製品を実際に見て、触れて、\nその品質やサイズ感を確かめていただける\nブランド体験スペースです。",
+      "C AND+S（シーアンドプラスエス） LABOは、製品を実際に見て、触れて、\nその品質やサイズ感を確かめていただける\nブランド体験スペースです。",
   },
 } as const;
 

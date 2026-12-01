@@ -23,7 +23,7 @@ describe("labo hero copy", () => {
     expect(laboContent.hero.titleLogo).toBe("/assets/logos/logo-candpluss-labo.svg");
     expect(laboContent.hero.label).toBe("SEE. TOUCH. EXPERIENCE.");
     expect(laboContent.hero.body).toBe(
-      "C AND+S LABOは、製品を実際に見て、触れて、\nその品質やサイズ感を確かめていただける\nブランド体験スペースです。"
+      "C AND+S（シーアンドプラスエス） LABOは、製品を実際に見て、触れて、\nその品質やサイズ感を確かめていただける\nブランド体験スペースです。"
     );
     expect(laboContent.hero.title).not.toBe("Built for Better.");
     expect(laboContent.hero.label).not.toBe("LABO");

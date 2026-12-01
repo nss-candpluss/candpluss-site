@@ -10,7 +10,7 @@ export const topHeroContent = {
     title: "Camp + Something.",
     bodyLines: [
       "キャンプと、大切なものをつなぐ。",
-      "C AND+Sは、道具と空間を通して、人それぞれの大切な“Something”とキャンプをつなぎます。",
+      "C AND+S（シーアンドプラスエス）は、道具と空間を通して、人それぞれの大切な“Something”とキャンプをつなぎます。",
       "自然の中で過ごす時間を、もっと心地よく、美しく、自由に。",
       "What’s Your + S ?",
     ],

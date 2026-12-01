@@ -25,7 +25,7 @@ export const conceptContent = {
 大切な人。
 そして、自分自身。
 キャンプという時間の中には、人それぞれの大切な“Something”があります。
-C AND+Sが目指すのは、Campとその大切なSomethingをつなぐこと。
+C AND+S（シーアンドプラスエス）が目指すのは、Campとその大切なSomethingをつなぐこと。
 
 自然の中で過ごす時間を、
 もっと心地よく。
