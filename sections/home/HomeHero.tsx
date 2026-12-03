@@ -183,7 +183,7 @@ export function HomeHero() {
           </p>
           <TextLink
             href={topHeroContent.beginning.link.href}
-            className="mt-[calc(60px*var(--gap-scale-y))] text-white"
+            className="mt-[clamp(32px,calc(60px*var(--gap-scale-y)),60px)] text-white"
           >
             {topHeroContent.beginning.link.label}
           </TextLink>

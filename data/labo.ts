@@ -7,6 +7,9 @@ export const laboContent = {
     label: "SEE. TOUCH. EXPERIENCE.",
     body:
       "C AND+S（シーアンドプラスエス） LABOは、製品を実際に見て、触れて、\nその品質やサイズ感を確かめていただける\nブランド体験スペースです。",
+    visitLink: {
+      label: "LABO見学予約はこちら",
+    },
   },
 } as const;
 
@@ -74,6 +77,7 @@ export const laboDesignContent = {
 } as const;
 
 export const laboVisitContent = {
+  id: "labo-visit",
   number: "04.",
   title: "LABO見学予約",
   titleWrapSegments: ["LABO", "見学予約"],

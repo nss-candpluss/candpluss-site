@@ -2,19 +2,36 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 
 import { SiteImage } from "@/components/ui/SiteImage";
+import { HoverUnderlineText } from "@/components/ui/TextLink";
 
-import { laboContent } from "@/data/labo";
+import { laboContent, laboVisitContent } from "@/data/labo";
 import { assetPath } from "@/lib/assetPath";
+import { arrowMaskStyle } from "@/lib/maskStyle";
 import { subscribeMotionReady } from "@/lib/motion/motion-ready";
+import { isLenisBound } from "@/lib/motion/setup-lenis-scroll-trigger";
 import { getScrollTriggerScroller } from "@/lib/motion/scroll-trigger-scroller";
 import { bodyText, conceptStoryTitleClassName, uiText } from "@/lib/typography";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const BACKGROUND_SCALE = 1.25;
 const OVERLAY_END_OPACITY = 1;
+
+function handleVisitLinkClick(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+
+  // Lenis 有効時は anchors オプションが window の click でスクロールする
+  if (isLenisBound()) {
+    return;
+  }
+
+  document.getElementById(laboVisitContent.id)?.scrollIntoView({
+    behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
 
 export function LaboHero() {
   const copyRef = useRef<HTMLElement>(null);
@@ -145,7 +162,7 @@ export function LaboHero() {
         data-labo-hero-copy
         className="relative z-10 -mt-[100lvh] min-h-lvh text-white"
       >
-        <div className="relative z-10 mx-auto w-full max-w-[1050px] px-[var(--container-x)] pb-[var(--container-y-bottom)] text-center">
+        <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1050px] flex-col px-[var(--container-x)] pb-[var(--container-y-bottom)] text-center">
           <div className="flex h-[50svh] w-full items-end">
             <h1 className={`w-full font-heading ${conceptStoryTitleClassName}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,6 +190,21 @@ export function LaboHero() {
                 {paragraph}
               </p>
             ))}
+          </div>
+
+          <div className="mt-auto pt-[clamp(32px,calc(60px*var(--gap-scale-y)),60px)]">
+            <a
+              href={`#${laboVisitContent.id}`}
+              onClick={handleVisitLinkClick}
+              className={`group inline-flex flex-col items-center gap-y-[calc(12px*var(--gap-scale-y))] font-body-ja font-medium ${uiText(16)}`}
+            >
+              <HoverUnderlineText variant="groupHover">{hero.visitLink.label}</HoverUnderlineText>
+              <span
+                aria-hidden="true"
+                className="labo-scroll-cue-arrow size-[calc(24px*var(--text-scale))] rotate-90 bg-current"
+                style={arrowMaskStyle}
+              />
+            </a>
           </div>
         </div>
       </section>

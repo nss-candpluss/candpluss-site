@@ -349,6 +349,27 @@
   }
 }
 
+.labo-scroll-cue-arrow {
+  animation: labo-scroll-cue 1.6s ease-in-out infinite;
+}
+
+@keyframes labo-scroll-cue {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .labo-scroll-cue-arrow {
+    animation: none;
+  }
+}
+
 .section-title-responsive {
   font-size: calc(var(--section-title-responsive-max, 62px) * var(--text-scale));
   line-height: calc(var(--section-title-responsive-max, 62px) * var(--text-scale));

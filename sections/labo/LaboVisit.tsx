@@ -22,7 +22,7 @@ const contactButtonClassName = `font-body-ja inline-flex w-full items-center jus
 const lineLink = footerContent.socialLinks.find((link) => link.label === "LINE");
 
 export function LaboVisit() {
-  const { number, titleWrapSegments, label, body, notes, lineButton, contactButton } =
+  const { id, number, titleWrapSegments, label, body, notes, lineButton, contactButton } =
     laboVisitContent;
   const showLine = Boolean(lineLink) && isSocialLinkVisible("LINE");
   const showForm = isContactLinkVisible();
@@ -31,6 +31,7 @@ export function LaboVisit() {
 
   return (
     <section
+      id={id}
       data-header-theme="onLight"
       data-labo-visit
       className="bg-[var(--background)] pt-[var(--container-y-top)] pb-[var(--container-y-bottom)] text-[var(--foreground)]"
