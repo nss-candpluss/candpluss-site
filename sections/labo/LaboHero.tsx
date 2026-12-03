@@ -198,7 +198,9 @@ export function LaboHero() {
               onClick={handleVisitLinkClick}
               className={`group inline-flex flex-col items-center gap-y-[calc(12px*var(--gap-scale-y))] font-body-ja font-medium ${uiText(16)}`}
             >
-              <HoverUnderlineText variant="groupHover">{hero.visitLink.label}</HoverUnderlineText>
+              <HoverUnderlineText variant="groupHover" className="pointer-coarse:after:scale-x-100">
+                {hero.visitLink.label}
+              </HoverUnderlineText>
               <span
                 aria-hidden="true"
                 className="labo-scroll-cue-arrow size-[calc(24px*var(--text-scale))] rotate-90 bg-current"
